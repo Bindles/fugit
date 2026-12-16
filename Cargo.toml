@@ -1,0 +1,17 @@
+[package]
+name = "fugit"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+authors = ["Bindles"]
+description = "Cron, duration and natural-language schedule parsing shaped like the fugit gem: parse cron expressions, compute next and previous times."
+repository = "https://github.com/Bindles/fugit"
+homepage = "https://bindles-rust-ports-7k5h3q.freebuff.site/docs/fugit"
+readme = "README.md"
+keywords = ["rustports", "rust", "rails"]
+categories = ["development-tools"]
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = { version = "2" }
